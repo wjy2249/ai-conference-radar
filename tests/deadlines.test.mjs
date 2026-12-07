@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {formatBeijing,statusOf,cycleStatus,sortConferences} from '../src/deadlines.mjs';
+const {conferences}=JSON.parse(fs.readFileSync(new URL('../src/data.json',import.meta.url),'utf8'));
+const get=id=>conferences.find(c=>c.id===id);
+test('AoE deadline converts to next day 19:59 Beijing',()=>{assert.equal(formatBeijing(get('icml').cycles[0].paper),'2027-01-23 19:59')});
+test('OSDI uses the exact UTC deadline and requires registered abstract',()=>{assert.equal(formatBeijing(get('osdi').cycles[0].paper),'2026-12-09 06:59');assert.equal(statusOf(get('osdi'),new Date('2026-12-07T08:00:00Z')),'registered')});
+test('ISCA industry abstract closes on Dec 7 Beijing, not Dec 6 Beijing',()=>{const c=get('isca');assert.equal(statusOf(c,new Date('2026-12-07T08:00:00Z')),'upcoming');assert.equal(statusOf(c,new Date('2026-12-07T12:00:00Z')),'registered');assert.equal(statusOf(c,new Date('2026-12-14T12:00:00Z')),'closed')});
+test('Closed full paper takes precedence over expired abstract',()=>{assert.equal(cycleStatus(get('osdi').cycles[0],new Date('2026-12-09T00:00:00Z')),'closed')});
+test('Unconfirmed and inaccessible sources stay distinct',()=>{assert.equal(statusOf(get('neurips')),'pending');assert.equal(statusOf(get('sc')),'unverified');assert.equal(formatBeijing(get('cgo').cycles[0].paper),'时区未明确，不换算')});
+test('Upcoming papers sort before pending and past papers',()=>{const s=sortConferences(conferences,'deadline',new Date('2026-12-07T08:00:00Z'));assert.deepEqual(s.slice(0,5).map(c=>c.id),['ics','osdi','isca','ijcai','icml'])});
+test('Each published date is well-formed and every conference has official links',()=>{assert.equal(new Set(conferences.map(c=>c.id)).size,22);for(const c of conferences){assert.ok(c.summary&&c.fit);assert.ok(c.home.startsWith('https://'));assert.ok(c.source.startsWith('https://'));if(c.verification==='verified')assert.ok(c.cycles.length);for(const cy of c.cycles){assert.ok(cy.paper.original);if(cy.paper.at){assert.ok(Number.isFinite(+new Date(cy.paper.at)));if(cy.abstract)assert.ok(new Date(cy.abstract.at)<new Date(cy.paper.at))}}}});

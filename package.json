@@ -1,0 +1,23 @@
+{
+  "name": "ai-conference-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "node scripts/build-docs.mjs && node scripts/build-pdf.mjs && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node scripts/browser-check.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "1.88.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.1",
+    "@vitejs/plugin-react": "6.3.1",
+    "playwright": "1.65.2"
+  }
+}
