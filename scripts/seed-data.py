@@ -37,6 +37,6 @@ for i in items:
  if i['id']=='ppopp':i['acronym']='PPoPP'
  if i['id']=='eurosys':i['acronym']='EuroSys'
  if i['id']=='mlsys':i['acronym']='MLSys'
-data={'title':'AI 会议雷达','checkedOn':'2026-12-07','asOf':'2026-12-07T08:00:00Z','timezone':'Asia/Shanghai','scope':'AI 系统为主，兼顾机器学习、系统与并行计算、编译器及体系结构会议。','methodology':'以会议官方 CFP／日期页为依据。简介与投稿契合点是编辑性归纳，不代表会议承诺接收某类论文。未核实日期不推算；不将终稿、修订、workshop 截止当作主会首次投稿截止。AoE 是 UTC−12；AoE 当日 23:59 对应北京时间次日 19:59。只公布日期与 AoE 的条目按日末换算；未明确时区的日期不换算。','conferences':items}
+data={'title':'AI Infra会议雷达','checkedOn':'2026-12-07','asOf':'2026-12-07T08:00:00Z','timezone':'Asia/Shanghai','scope':'AI 系统为主，兼顾机器学习、系统与并行计算、编译器及体系结构会议。','methodology':'以会议官方 CFP／日期页为依据。简介与投稿契合点是编辑性归纳，不代表会议承诺接收某类论文。未核实日期不推算；不将终稿、修订、workshop 截止当作主会首次投稿截止。AoE 是 UTC−12；AoE 当日 23:59 对应北京时间次日 19:59。只公布日期与 AoE 的条目按日末换算；未明确时区的日期不换算。','conferences':items}
 (BASE/'src/data.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
 print('Created',len(items),'conference records')
